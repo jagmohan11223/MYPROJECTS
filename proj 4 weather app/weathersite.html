@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .weatherimg {
+        height: 100px;
+        width: 100px;
+       background-image: url(chronometer.png);
+       background-repeat: no-repeat;
+       background-position: center;
+       background-size: 100px;   
+       margin-left: 500px;
+       
+      
+       
+    }
+    .weather{
+        margin-left: 500px;
+        color: rgb(0, 0, 0);
+          margin-top: 10px;
+          height: 100px;
+        width: 200px;
+          text-align: center;
+          font-size: large;
+           color: white;
+    }
+    .location{
+        margin-right: 500px;
+       color: rgb(0, 0, 0);
+        margin-top: 30px;
+        height: 100px;
+        width: 200px;
+        text-align: center;
+        font-size: large;
+         color: white;
+    }
+    .temp{
+       
+          margin-top: 46px;
+          height: 100px;
+        width: 200px;
+          text-align: center;
+          font-size: large;
+          color: rgb(0, 0, 0);
+           color: white;
+    }
+    .wind{
+     margin-right: 500px;
+     font-size: large;
+     color: white;
+
+    }
+    .windimg{
+      height: 100px;
+      width: 100px;
+      background-image: url(wind.png);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+     margin-right:500px ;
+    margin-top: -150px;
+
+    }
+    .humimg {
+  height: 100px;
+  width: 100px;
+  background-image: url(humidity.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  margin-left: 20px;
+  margin-top: -10px; 
+}
+
+    .hum{
+      font-size: large;
+      color: aliceblue;
+    
+      
+    }
+   
+    .locationimg{
+        height: 100px;
+        width: 100px;
+        background-image: url(map.png);
+        background-size: 100px;
+        background-repeat: no-repeat;
+        background-position: center;
+
+margin-right: 500px;
+margin-top: -222px;
+
+    }
+    .tempimg{
+        height: 100px;
+         width: 100px;
+        background-image: url(thermometer.png);
+        background-size: 100px;
+        background-repeat: no-repeat;
+        background-position: center;
+      margin-left: 20px;
+        margin-top: -230px;
+        
+    }
+    .container{
+       
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+     align-items: center;
+       min-height: 100vh;
+    background-color: rgb(3, 3, 27);
+      border-radius: 30px;
+      border: 2px solid wheat;
+      
+     
+    }
+    .search-btn{
+      margin-top: 20px;
+      margin-bottom: 40px;
+      border: 2px solid;
+      height: 50px;
+      width: 100px;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+    .city-input{
+      width: 200px;
+      height: 100px;
+      text-align: center;
+      border-radius: 30px;
+      background-image: linear-gradient(to right, yellow, rgb(1, 149, 255));
+      color: black;
+      font-size: x-large;
+      font-family: 'Times New Roman', Times, serif;
+      transition: 0.1s  ease-in-out;
+    }
+    .city-input:hover{
+      transform: scale(1.2);
+      box-shadow:2px 3px 30px rgb(251, 0, 255);
+    }
+    .search-btn:hover{
+      background-color: rgb(16, 16, 248);
+      color: rgb(255, 255, 255);
+      border-color: black;
+    }body{
+      background-image: linear-gradient(to right,red,blue);
+       display: flex;
+  justify-content: center;
+  align-items: center;
+    }
+    
+     
+
+      
+      
+
+    .climateimg{
+      width: 100px;
+      height: 100px;
+      background-image: url(weather-forecast.png);
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+       margin-right: -500px;
+       margin-top: -160px;
+       z-index: 1;
+       border-radius: 20px;
+
+      
+    }
+    .climate{
+       margin-left: 500px;
+       margin-top: 30px;
+      font-size: large;
+       color: white;
+    }
+
+</style>
+<body>
+   <div class="container">
+    <div class="inp"><input type="text" class="city-input" placeholder="enter city name" spellcheck="false"></div>
+    <div class="btn"><button class="search-btn">search</button></div>
+    
+    <div class="weatherimg"></div>
+    <div class="weather"><p>TIME</p></div>
+    <div class="locationimg"></div>
+    <div class="location"><p>LOCATION</p></div>
+    <div class="tempimg"></div>
+    <div class="temp">TEMPERATURE IN °C <p></p></div>
+     <div class="humimg"></div>
+    <div class="hum"><p>HUMIDITY</p></div>
+    <div class="windimg"></div>
+    <div class="wind"><p>WIND SPEED(kp/h)</p></div>
+    <div class="climateimg"></div>
+    <div class="climate">STATUS</div>
+    
+   
+    
+    
+
+   </div> 
+   <script>
+   alert("enter name correctly");
+
+    async function getdata(entercitylocation){
+     const promise= await fetch(
+            `http://api.weatherapi.com/v1/current.json?key=ad7bdd4fc2624ae4862101631250408&q=${entercitylocation}&aqi=yes`);
+          return await promise.json();
+          }
+    const but=document.querySelector(".btn");
+   const entercitylocation=document.querySelector(".location");
+   const cityytemp=document.querySelector(".temp");
+   const cityytime=document.querySelector(".weather");
+   const cityywind=document.querySelector(".wind");
+   const cityyhum=document.querySelector(".hum");
+   const cityyclim=document.querySelector(".climate");
+   
+   but.addEventListener("click", async function(){
+    const city=document.querySelector(".city-input").value;
+    entercitylocation.innerHTML=city;
+    const result =await getdata(city);
+    entercitylocation.innerHTML= result.location.name + "," + result.location.region + "," + result.location.country; 
+    cityytemp.innerHTML=result.current.temp_c;
+    cityytime.innerHTML=result.location.localtime;
+    cityywind.innerHTML=result.current.wind_kph;
+    cityyhum.innerHTML=result.current.humidity;
+    cityyclim.innerHTML=result.current.condition.text;
+   })
+   
+  
+
+   
+
+
+   </script>
+</body>
+</html>
